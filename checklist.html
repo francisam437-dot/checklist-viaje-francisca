@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de viaje de Francisca ✈️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fafafa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #0077b6;
+    }
+    section {
+      margin-bottom: 25px;
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      border-bottom: 2px solid #0077b6;
+      padding-bottom: 5px;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #023e8a;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+    .done {
+      text-decoration: line-through;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧳 Checklist de viaje de Francisca 🇲🇽</h1>
+
+  <section>
+    <h2>📄 Documentos importantes</h2>
+    <label><input type="checkbox">Pasaporte vigente</label>
+    <label><input type="checkbox">Carta de invitación de Andrés Eduardo Molina Berríos</label>
+    <label><input type="checkbox">Boleto de avión ida y vuelta</label>
+    <label><input type="checkbox">Comprobante de alojamiento (Virginia Fábregas 109, Col. Roma, Monterrey)</label>
+    <label><input type="checkbox">Seguro médico o de viaje</label>
+    <label><input type="checkbox">DUI</label>
+    <label><input type="checkbox">Copias impresas y digitales de todo</label>
+  </section>
+
+  <section>
+    <h2>💰 Dinero y finanzas</h2>
+    <label><input type="checkbox">Tarjeta de crédito/débito</label>
+    <label><input type="checkbox">Efectivo en pesos mexicanos</label>
+    <label><input type="checkbox">Cartera o sobre para dividir efectivo</label>
+  </section>
+
+  <section>
+    <h2>👕 Ropa y accesorios</h2>
+    <label><input type="checkbox">Jeans o pantalones cómodos</label>
+    <label><input type="checkbox">Blusas frescas y una más formal</label>
+    <label><input type="checkbox">Suéter o chaqueta ligera</label>
+    <label><input type="checkbox">Ropa interior y pijama</label>
+    <label><input type="checkbox">Calzado cómodo para caminar</label>
+    <label><input type="checkbox">Sandalias o zapatos más elegantes</label>
+    <label><input type="checkbox">Paraguas o impermeable</label>
+    <label><input type="checkbox">Gafas de sol y gorra</label>
+    <label><input type="checkbox">Bolsa pequeña o cangurera</label>
+    <label><input type="checkbox">Accesorios (aretes, collares, reloj)</label>
+  </section>
+
+  <section>
+    <h2>🧴 Higiene y cuidado personal</h2>
+    <label><input type="checkbox">Cepillo y pasta de dientes</label>
+    <label><input type="checkbox">Desodorante</label>
+    <label><input type="checkbox">Shampoo y acondicionador (viaje)</label>
+    <label><input type="checkbox">Jabón o gel de baño</label>
+    <label><input type="checkbox">Cepillo o peine</label>
+    <label><input type="checkbox">Maquillaje y desmaquillante</label>
+    <label><input type="checkbox">Crema facial y protector solar</label>
+    <label><input type="checkbox">Perfume pequeño</label>
+    <label><input type="checkbox">Toallitas húmedas y papel higiénico</label>
+  </section>
+
+  <section>
+    <h2>💊 Salud</h2>
+    <label><input type="checkbox">Medicamentos personales</label>
+    <label><input type="checkbox">Analgésicos y digestivos</label>
+    <label><input type="checkbox">Alcohol en gel</label>
+    <label><input type="checkbox">Curitas y repelente</label>
+  </section>
+
+  <section>
+    <h2>📱 Tecnología</h2>
+    <label><input type="checkbox">Celular y cargador</label>
+    <label><input type="checkbox">Power bank</label>
+    <label><input type="checkbox">Adaptador o enchufe</label>
+    <label><input type="checkbox">Audífonos</label>
+    <label><input type="checkbox">Cargador de laptop o cámara</label>
+  </section>
+
+  <section>
+    <h2>✈️ Para el viaje</h2>
+    <label><input type="checkbox">Maleta con etiqueta y candado</label>
+    <label><input type="checkbox">Mochila de mano</label>
+    <label><input type="checkbox">Snacks y botella vacía</label>
+    <label><input type="checkbox">Libro, música o series descargadas</label>
+    <label><input type="checkbox">Bolígrafo para migración</label>
+  </section>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(box => {
+      box.addEventListener('change', () => {
+        if (box.checked) {
+          box.parentElement.classList.add('done');
+        } else {
+          box.parentElement.classList.remove('done');
+        }
+        localStorage.setItem(box.parentElement.textContent.trim(), box.checked);
+      });
+
+      const saved = localStorage.getItem(box.parentElement.textContent.trim());
+      if (saved === 'true') {
+        box.checked = true;
+        box.parentElement.classList.add('done');
+      }
+    });
+  </script>
+</body>
+</html>
